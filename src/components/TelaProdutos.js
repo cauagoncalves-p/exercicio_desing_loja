@@ -1,7 +1,7 @@
 import React from "react";
+import {TouchableOpacity } from "react-native";
 import { StyleSheet, Text, View, Image} from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome";
-import { symbolName } from "typescript";
 
 export default () => {
     return(
@@ -19,7 +19,13 @@ export default () => {
             <View style={styles.view}>
                 <View style={styles.viewBox}>
                     <Image source={require("../assets/one_piece.png")} style={styles.img}/>
-                    <Text>OLA</Text>
+                    <Text style={styles.title}>Monkey D Luffy</Text>
+                    <Text style={styles.titleAnime}>One Piece</Text>
+
+                <View style={{flexDirection:"row", justifyContent:"space-around", marginTop:10}}>
+                    <TouchableOpacity style={styles.button}><Text style={styles.textButton}>View Details</Text></TouchableOpacity>   
+                    <TouchableOpacity style={styles.button}><Text style={styles.textButton}>To Cart</Text></TouchableOpacity>   
+                </View>
                 </View>
             </View>
         </View>
@@ -57,12 +63,32 @@ const styles = StyleSheet.create({
         padding:30
     },
     viewBox:{
-        backgroundColor:"white"
+        backgroundColor:"white",
+        paddingBottom:20
     },
     img:{
         borderTopRightRadius:10,
         borderTopLeftRadius:10,
         height:200, 
-        width:400
+        width:"100%"
+    },
+    title:{
+        fontSize:20, 
+        textAlign:"center", 
+        fontWeight:500
+    }, 
+    titleAnime:{
+        color:"#ccc",
+        textAlign:"center", 
+    },
+    button:{
+        backgroundColor:"#c3155c",
+        padding:10,
+        width:"30%",
+    },
+    textButton:{
+        color:"white", 
+        textAlign:"center",
+        fontWeight:"700"
     }
 })
